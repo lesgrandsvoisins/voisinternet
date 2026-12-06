@@ -1,6 +1,6 @@
 # Flux de fusion de comptes (Keycloak, www et autres applications) — proposition
 
-**Statut : proposition du 06/12, rien n'est écrit ni appliqué.** Demande de Chris : « un flux spécifique pour la fusion de comptes », à travers Keycloak, `www` et les autres applications. Prolonge `docs/REPONSE-NOTE-FUSION-LIENS.md` (type de demande `fusion`, reporté) et la voie A (le site n'écrit pas dans l'annuaire : il demande, l'administration applique). **Ce que je n'ai pas vérifié** : comment chaque application rattache ses utilisateurs (identifiant, `sub`, courriel) ; c'est la première chose à demander à l'administration (voir la fin).
+**Statut : proposition du 06/12, décisions prises le 06/12 (voir plus bas), rien n'est écrit ni appliqué.** Demande de Chris : « un flux spécifique pour la fusion de comptes », à travers Keycloak, `www` et les autres applications. Prolonge `docs/REPONSE-NOTE-FUSION-LIENS.md` (type de demande `fusion`, reporté) et la voie A (le site n'écrit pas dans l'annuaire : il demande, l'administration applique). **Ce que je n'ai pas vérifié** : comment chaque application rattache ses utilisateurs (identifiant, `sub`, courriel) ; c'est la première chose à demander à l'administration (voir la fin).
 
 ## Vocabulaire
 Une personne a deux comptes **A** (celui qu'elle garde) et **B** (celui qu'elle abandonne). Après fusion : une seule identité Keycloak (A), toutes les adresses et connexions de B rattachées à A, B désactivé puis supprimé après un délai.
@@ -48,14 +48,14 @@ Le **tableau application par application** reste à remplir par l'administration
 - Un compte déjà en cours de fusion ne peut ni fusionner ni être cible d'une autre demande.
 - Un administrateur (groupe Administration) ne peut pas être B sans validation d'un autre administrateur.
 
-## Décisions à prendre (Chris)
-1. **Qui survit** : le choix de la personne (proposé) ou toujours celui qui a la boîte `@gv.je` ?
-2. **Modération** : première version moderée (proposé) ou automatique d'emblée ?
-3. **Délai avant suppression de B** : 30 jours ? 
-4. **B sans mot de passe ni adresse extérieure** : refuser (proposé, passer par l'administration) ?
-5. **Fiches d'annuaire** : si A et B en ont chacun, laquelle garder (demander à la personne) ?
+## Décisions (06/12, Chris m'a demandé de trancher; il garde le dernier mot et peut les changer)
+1. **Qui survit** : **la personne choisit**; par défaut le compte où elle est connectée. Avertissement avant validation: « l'autre compte sera désactivé puis supprimé; ses connexions et adresses passent sur celui-ci ». Motif: elle seule sait lequel les applications et ses contacts connaissent.
+2. **Modération** : **modérée au début**. Passage à l'automatique à reconsidérer après une dizaine de fusions sans incident (décision de Chris à ce moment-là). Motif: opération irréversible à terme, qui touche des comptes que personne d'autre ne regarde.
+3. **Délai avant suppression de B** : **30 jours**, réglable côté administration; B reste désactivé et la fusion annulable pendant ce délai.
+4. **B sans mot de passe utilisable ni adresse extérieure confirmée** : **refus dans le parcours** avec message neutre (« écrivez-nous »); l'administration traite à la main avec une vérification d'identité hors ligne. Jamais de preuve affaiblie.
+5. **Fiches d'annuaire** : **la personne choisit celle qu'elle garde** (par défaut celle du compte conservé); l'autre devient **non publique** (`public=False`) et est supprimée avec B au bout du délai. Aucune fusion automatique des textes.
 
 ## Qui fait quoi (rien avant le feu vert de Chris, ni avant la répétition de la migration sur le clone)
 - **UX** : page « Fusionner mes comptes », type de demande `fusion`, fusion des données de `www`, textes en cinq langues, tests. Thème Keycloak du client `www-fusion` (branche `ux/…`).
 - **Admin** : client et flux Keycloak `www-fusion`, vue et fonction de retour, script d'application, **inventaire de l'identification utilisateur de chaque application** (la question bloquante), sauvegarde avant application.
-- **Chris** : les cinq décisions ci-dessus.
+- **Chris** : peut modifier les cinq décisions; feu vert avant tout code.

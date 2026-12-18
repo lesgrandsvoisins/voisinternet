@@ -38,6 +38,6 @@ Caddy sert déjà les huit noms (le dernier, `maher.lesgrandsvoisins.com`, vient
    Puis `deploy/verifier-env.sh` (doublons, format ; n'affiche aucun secret).
 3. **Keycloak**, client de `www` : pour chacun des huit noms, adresse de retour `https://<nom>/oidc/callback/` et origine `https://<nom>/*`.
 4. **Redémarrer** : `deploy/redemarrer.sh`.
-5. **Simulations** puis création : les quatre commandes de la section « Commandes » (d'abord sans `--appliquer`). **Il manque le nom de VIP** (à changer) et la confirmation de la fiche Keycloak de Maher : si VIP change de nom, remplacer `vip` partout au-dessus avant de commencer, ou créer les trois autres d'abord.
+5. **Simulations** puis création : les quatre commandes de la section « Commandes » (d'abord sans `--appliquer`). **VIP garde son nom pour l'instant** (décision de Chris, 18/12 ; à renommer plus tard : le titre se change dans `/cms/`, mais les noms de domaine et l'adresse de la page demandent de refaire les déclarations). Reste la confirmation de la fiche Keycloak de Maher.
 6. **Contrôle** : `/cms/` Paramètres > Sites liste les noms ; chaque nom affiche son en-tête (`curl -sI https://max.resdigita.org/fr/` : 200 ; sans la création, ces noms retombent sur l'accueil de lesgrandsvoisins.com) ; puis ajouter les personnes aux groupes d'éditeurs.
 Retour arrière : les sites se suppriment dans `/cms/` (Sites, puis la page d'accueil) ; retirer les noms des deux variables d'environnement ne casse rien.

@@ -28,3 +28,16 @@ Avant : les noms doivent être autorisés (`DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_
 
 ## Pas encore décidé
 Un nouveau nom pour VIP, si VIP doit être fermé au public, et un logo par site.
+
+## Mise en service, dans l'ordre (18/12 : Chris a décidé de ne plus attendre, le serveur tourne en NixOS 26.11)
+Caddy sert déjà les huit noms (le dernier, `maher.lesgrandsvoisins.com`, vient d'être ajouté côté administration). Reste, **à la main de Chris**, dans cet ordre :
+1. **DNS** : `maher.lesgrandsvoisins.com` (absent de l'inventaire). Contrôle : `dig +short maher.lesgrandsvoisins.com`.
+2. **Fichier d'environnement** `/etc/voisinter-django/voisinter-django.env` : **ajouter** (sans remplacer l'existant) aux deux variables ces valeurs, séparées par des virgules :
+   - `DJANGO_ALLOWED_HOSTS` : `max.resdigita.org,max.lesgrandsvoisins.com,hovik.resdigita.org,hovik.lesgrandsvoisins.com,maher.resdigita.org,maher.lesgrandsvoisins.com,vip.resdigita.org,vip.lesgrandsvoisins.com`
+   - `DJANGO_CSRF_TRUSTED_ORIGINS` : `https://max.resdigita.org,https://max.lesgrandsvoisins.com,https://hovik.resdigita.org,https://hovik.lesgrandsvoisins.com,https://maher.resdigita.org,https://maher.lesgrandsvoisins.com,https://vip.resdigita.org,https://vip.lesgrandsvoisins.com`
+   Puis `deploy/verifier-env.sh` (doublons, format ; n'affiche aucun secret).
+3. **Keycloak**, client de `www` : pour chacun des huit noms, adresse de retour `https://<nom>/oidc/callback/` et origine `https://<nom>/*`.
+4. **Redémarrer** : `deploy/redemarrer.sh`.
+5. **Simulations** puis création : les quatre commandes de la section « Commandes » (d'abord sans `--appliquer`). **Il manque le nom de VIP** (à changer) et la confirmation de la fiche Keycloak de Maher : si VIP change de nom, remplacer `vip` partout au-dessus avant de commencer, ou créer les trois autres d'abord.
+6. **Contrôle** : `/cms/` Paramètres > Sites liste les noms ; chaque nom affiche son en-tête (`curl -sI https://max.resdigita.org/fr/` : 200 ; sans la création, ces noms retombent sur l'accueil de lesgrandsvoisins.com) ; puis ajouter les personnes aux groupes d'éditeurs.
+Retour arrière : les sites se suppriment dans `/cms/` (Sites, puis la page d'accueil) ; retirer les noms des deux variables d'environnement ne casse rien.

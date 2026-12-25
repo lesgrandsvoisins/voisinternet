@@ -945,3 +945,16 @@ class EtiquettesDansWagtailTests(TestCase):
         r = self.client.post("/fr/cms/snippets/core/tag/add/", {"name_fr": "Nouvelle idée", "slug": "nouvelle-idee"})
         self.assertEqual(r.status_code, 302)
         self.assertTrue(Tag.objects.filter(slug="nouvelle-idee").exists())
+
+
+class CompterHoteTests(TestCase):
+    def test_compte_sans_rien_modifier(self):
+        from django.core.management import call_command
+        from wagtail.models import Site
+
+        Site.objects.create(hostname="essai.example.org", site_name="voir new.lesgrandsvoisins.com et NEW.lesgrandsvoisins.com", root_page=Site.objects.first().root_page)
+        sortie = StringIO()
+        call_command("compter_hote", stdout=sortie)
+        self.assertIn("Contenu en service : 2 occurrence(s)", sortie.getvalue())
+        self.assertIn("wagtailcore.site.site_name : 2 dans 1 ligne(s)", sortie.getvalue())
+        self.assertTrue(Site.objects.filter(site_name__startswith="voir new.").exists())

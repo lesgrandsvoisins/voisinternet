@@ -7,6 +7,7 @@ Changements notables de `www.lesgrandsvoisins.com` (voisinternet), branche de tr
 
 ## [Unreleased]
 ### Added
+- Commande `compter_hote` (lecture seule) : compte les endroits de la base où un nom d'hôte est écrit en dur (par défaut `new.lesgrandsvoisins.com`), historique à part. +1 test.
 - `.env.example` : `KEYCLOAK_REALM_URL` pointe sur `https://key.resdigita.org/realms/master`, le nom que la production utilise (fourni par Nix, `lgv.keycloak.bascule.voisinternet`) ; `key.gv.je` était l'ancien nom.
 - **VIP garde son nom pour l'instant (18/12)** — décision de Chris : le renommage viendra plus tard ; les commandes et les noms de domaine de `docs/SITES-PAR-NOM.md` restent ceux de VIP. Seule la fiche Keycloak de Maher reste à confirmer avant la mise en service des quatre sites.
 - **Sites Wagtail individuels : pas à pas de mise en service (18/12)** — Chris ne veut plus attendre la montée 26.11 (le serveur tourne déjà en 26.11) ; `docs/SITES-PAR-NOM.md` gagne la section « Mise en service, dans l'ordre » avec les valeurs exactes des huit noms (`DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`), l'ordre DNS, environnement, Keycloak, redémarrage, `creer_site_wagtail` (simulation puis `--appliquer`), contrôle et retour arrière. Caddy sert déjà les huit noms côté administration. Rien n'est lancé ; restent le nom de VIP et la fiche Keycloak de Maher.
